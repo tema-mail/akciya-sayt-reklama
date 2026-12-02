@@ -65,8 +65,18 @@ if (form) {
     const url = form.dataset.endpoint;
     if (url) {
       submit.disabled = true;
-      try { await fetch(url, { method: 'POST', body: new FormData(form) }); }
-      catch { /* резервный канал – Telegram в тексте «после отправки» */ }
+      let ok = false;
+      try { const res = await fetch(url, { method: 'POST', body: new FormData(form) }); ok = res.ok; }
+      catch { ok = false; }
+      if (!ok) {
+        // Заявка не ушла – не показываем «принято», даём резервный канал
+        submit.disabled = false;
+        let err = form.querySelector('.form-err');
+        if (!err) { err = document.createElement('p'); err.className = 'form-err'; err.style.cssText = 'margin-top:12px;color:#d93025;font-size:14px'; form.appendChild(err); }
+        const tg = document.querySelector('[data-success] a[href*="t.me"]');
+        err.innerHTML = 'Заявка не отправилась. Напишите нам в ' + (tg ? `<a href="${tg.href}" target="_blank" rel="noopener">Telegram</a>` : 'Telegram') + ' – ответим в течение дня.';
+        return;
+      }
     }
     form.hidden = true;
     const ok = document.querySelector('[data-success]');
