@@ -167,13 +167,9 @@ header.w-block > .w-logic { margin: 8px auto; max-width: var(--wrap); }
 .w-paket.vybran { outline: 3px solid var(--ink); outline-offset: -1px; }
 .w-lenta-schet { display: none; font-size: 13px; color: var(--muted); }
 .w-zayavka { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-.w-opory { grid-template-columns: minmax(0, 1fr); }
-.w-opory .w-card { grid-template-columns: 160px minmax(0, 1fr); column-gap: 14px; }
-.w-opory .w-card .w-media { grid-row: span 2; min-height: 120px; font-size: 13px; }
-.w-opory .w-card > :not(.w-media) { grid-column: 2; }
-.w-opory .w-card:not(:has(.w-media)) > * { grid-column: 1 / -1; }
 .w-primer { font-weight: 600; }
 .w-form h3 { font-size: 22px; }
+.w-diag { margin: 0; padding-left: 24px; display: grid; gap: 10px; }
 @media (max-width: 760px) {
   .w-header > div.w-wrap:has(> .w-logo)::after { content: none; }
   .w-tg-ico { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-left: auto; border: 2px solid var(--ink); font-weight: 700; text-decoration: none; flex: none; }
@@ -181,10 +177,7 @@ header.w-block > .w-logic { margin: 8px auto; max-width: var(--wrap); }
   .w-lenta > * { flex: 0 0 82%; scroll-snap-align: start; }
   .w-lenta-schet { display: block; }
   .w-zayavka { grid-template-columns: minmax(0, 1fr); }
-  .w-opory .w-card { grid-template-columns: minmax(0, 1fr); }
-  .w-opory .w-card .w-media { grid-row: auto; min-height: 110px; }
-  .w-opory .w-card > :not(.w-media) { grid-column: 1; }
-  .w-form { max-width: none; }
+        .w-form { max-width: none; }
 }
 </style>
 <!-- Виджеты страницы (окна, ярлычок, боковая панель мессенджеров, нижняя панель телефона) – модуль tema-mail/vidzhety.
@@ -228,8 +221,8 @@ body.vz-has-sticky .w-sticky { display: none !important; }
 </header>
 
 <main>
-  <!-- блок 1/3: первый экран – «это для моего цветочного магазина и что я получу»; опора – цены акции владельца и Milovini PageSpeed 100; текст – план маркетолога дословно -->
-  <section class="w-block" data-n="1" data-mob="vniz" data-name="Первый экран" data-question="Это для моего цветочного магазина и что я получу?" data-proof="цены акции владельца; Milovini PageSpeed 100" data-next="Сколько стоит и что входит?">
+  <!-- блок 1/3: первый экран – «это для моего цветочного магазина и что я получу»; опора – цены акции владельца; текст – план маркетолога дословно -->
+  <section class="w-block" data-n="1" data-mob="vniz" data-name="Первый экран" data-question="Это для моего цветочного магазина и что я получу?" data-proof="цены акции владельца" data-next="Сколько стоит и что входит?">
     <div class="w-wrap">
       <div class="w-hero">
         <div class="w-stack">
@@ -237,56 +230,56 @@ body.vz-has-sticky .w-sticky { display: none !important; }
           <h1>Зарабатывай, пока конкуренты отдыхают</h1>
           <p>Запустим интернет-магазин и рекламу в праздничное затишье – к 14 февраля и 8 марта заказы пойдут вам, а не соседям.</p>
           <p class="w-hint"><span class="w-ask">[запросить: сколько дней от оплаты до запуска магазина – чтобы обещание «к 14 февраля» было честным]</span></p>
-          <p class="w-akciya">Чёрная пятница + Новый год – одна акция до <span class="w-ask">[запросить: дата окончания]</span></p>
+          <p class="w-akciya">Чёрная пятница + Новый год – одна акция до 31.12.2026</p>
           <ul>
-            <li><b>Старт от 40 000 ₽</b> – остаток рассрочкой до 12 месяцев без банков</li>
+            <li><b>Старт от 40&nbsp;000&nbsp;₽</b> – остаток рассрочкой до 12 месяцев без банков</li>
             <li><b>−50% на пакеты «Сайт + реклама»</b> – магазин вместе с Яндекс Директом или Яндекс Бизнесом</li>
-            <li><b>Магазин на коде, как у Milovini Flowers</b> – PageSpeed 100 на телефоне</li>
+            <li><b>Бесплатная диагностика</b> вашего сайта и рекламы перед стартом</li>
           </ul>
           <div class="w-actions"><a class="w-btn" href="#pakety">Подобрать пакет для моего магазина</a></div>
           <p class="w-hint">Ответим в Telegram или Макс. Цену акции закрепим за вами.</p>
         </div>
-        <div class="w-media" data-alt="Интернет-магазин цветов Milovini Flowers на телефоне: каталог букетов с ценами">Телефон с открытым каталогом магазина Milovini Flowers: букеты, цены, кнопка «В корзину» – доказывает «вот такой магазин получите»</div>
+        <div class="w-media" data-alt="Интернет-магазин цветов на телефоне: каталог букетов с ценами">Телефон с открытым каталогом цветочного интернет-магазина: букеты, цены, кнопка «В корзину» – доказывает «вот такой магазин получите»</div>
       </div>
       <p class="w-note">Стиль tf-flowers: фон тёмный #202020, плашка акции лаймовая #cefe46; H1 крупно капсом Oswald, остальное Montserrat; кнопка – пилюля с лаймовым кружком-стрелкой. Кнопка не ведёт на форму, а плавно прокручивает к пакетам. На телефоне порядок: надзаголовок → H1 → подзаголовок → плашка → 3 буллета → кнопка → телефон с каталогом; H1 и кнопка видны без прокрутки.</p>
     </div>
   </section>
 
   <!-- блок 2/3: пакеты – «сколько стоит и что входит»; опора – 4 цены владельца; текст – план маркетолога дословно; на телефоне лента вбок -->
-  <section class="w-block" id="pakety" data-n="2" data-mob="lenta" data-name="Пакеты" data-question="Сколько стоит и что входит?" data-proof="4 цены владельца" data-next="Почему вам можно доверить магазин и как платить?">
+  <section class="w-block" id="pakety" data-n="2" data-mob="lenta" data-name="Пакеты" data-question="Сколько стоит и что входит?" data-proof="4 цены владельца" data-next="Что вы бесплатно посмотрите у моего магазина?">
     <div class="w-wrap w-stack">
       <h2>Цены на интернет-магазин цветов с рекламой</h2>
-      <p>Все цены – со скидкой 50% до <span class="w-ask">[запросить: дата]</span>. Выберите пакет – закрепим цену и начнём с 40 000 ₽.</p>
+      <p>Все цены – со скидкой 50% до 31.12.2026. Выберите пакет – закрепим цену и начнём с 40&nbsp;000&nbsp;₽.</p>
       <div class="w-lenta" id="pakety-lenta">
         <article class="w-card w-paket">
           <h3>Интернет-магазин</h3>
-          <p class="w-ceny"><s>120 000 ₽</s> <span class="w-price">60 000 ₽</span></p>
+          <p class="w-ceny"><s>120&nbsp;000&nbsp;₽</s> <span class="w-price">60&nbsp;000&nbsp;₽</span></p>
           <p>Каталог букетов с фильтрами по поводу и цене, корзина и оформление заказа, оплата онлайн <span class="w-ask">[запросить: эквайринг подключаем в пакете?]</span>, админка для товаров и заказов, SEO-структура с понятными адресами, Яндекс Метрика с целями.</p>
-          <p class="w-start">Старт 40 000 ₽ + 20 000 ₽ частями.</p>
+          <p class="w-start">Старт 40&nbsp;000&nbsp;₽ + 20&nbsp;000&nbsp;₽ частями.</p>
           <a class="w-btn" href="#zayavka" data-paket="1">Выбрать этот пакет</a>
         </article>
         <article class="w-card w-paket">
           <span class="w-yarlyk">Сайт + реклама</span>
           <h3>Магазин + Яндекс Бизнес + SEO-продвижение</h3>
-          <p class="w-ceny"><s>180 000 ₽</s> <span class="w-price">90 000 ₽</span></p>
+          <p class="w-ceny"><s>180&nbsp;000&nbsp;₽</s> <span class="w-price">90&nbsp;000&nbsp;₽</span></p>
           <p>Всё из «Интернет-магазина» + оформление карточки на Яндекс Картах и в Яндекс Бизнесе + SEO-продвижение <span class="w-ask">[запросить: сколько месяцев и что входит]</span>.</p>
-          <p class="w-start">Старт 40 000 ₽ + 50 000 ₽ частями.</p>
+          <p class="w-start">Старт 40&nbsp;000&nbsp;₽ + 50&nbsp;000&nbsp;₽ частями.</p>
           <a class="w-btn" href="#zayavka" data-paket="2">Выбрать этот пакет</a>
         </article>
         <article class="w-card w-paket">
           <span class="w-yarlyk">Сайт + реклама</span>
           <h3>Магазин + Яндекс Директ + SEO-продвижение</h3>
-          <p class="w-ceny"><s>200 000 ₽</s> <span class="w-price">100 000 ₽</span></p>
+          <p class="w-ceny"><s>200&nbsp;000&nbsp;₽</s> <span class="w-price">100&nbsp;000&nbsp;₽</span></p>
           <p>Всё из «Интернет-магазина» + настройка Яндекс Директа (поиск и РСЯ) под 14 февраля и 8 марта + SEO-продвижение <span class="w-ask">[запросить: срок ведения Директа; рекламный бюджет оплачивается отдельно?]</span>.</p>
-          <p class="w-start">Старт 40 000 ₽ + 60 000 ₽ частями.</p>
+          <p class="w-start">Старт 40&nbsp;000&nbsp;₽ + 60&nbsp;000&nbsp;₽ частями.</p>
           <a class="w-btn" href="#zayavka" data-paket="3">Выбрать этот пакет</a>
         </article>
         <article class="w-card w-paket">
           <span class="w-yarlyk">Сайт + реклама</span>
           <h3>Магазин с системой лояльности + Яндекс Директ + SEO</h3>
-          <p class="w-ceny"><s>300 000 ₽</s> <span class="w-price">150 000 ₽</span></p>
+          <p class="w-ceny"><s>300&nbsp;000&nbsp;₽</s> <span class="w-price">150&nbsp;000&nbsp;₽</span></p>
           <p>Всё из пакета 3 + личный кабинет покупателя с баллами за заказы – покупатель возвращается к вам, а не к агрегатору.</p>
-          <p class="w-start">Старт 40 000 ₽ + 110 000 ₽ частями.</p>
+          <p class="w-start">Старт 40&nbsp;000&nbsp;₽ + 110&nbsp;000&nbsp;₽ частями.</p>
           <a class="w-btn" href="#zayavka" data-paket="4">Выбрать этот пакет</a>
         </article>
       </div>
@@ -295,58 +288,49 @@ body.vz-has-sticky .w-sticky { display: none !important; }
     </div>
   </section>
 
-  <!-- блок 3/3: доверие, рассрочка, заявка – «почему вам можно доверить магазин и как платить»; опора – Milovini, Elite Rose, кейс рекламы TF, рассрочка владельца; текст – план маркетолога дословно -->
-  <section class="w-block" id="zayavka" data-n="3" data-mob="vniz" data-name="Доверие, рассрочка, заявка" data-question="Почему вам можно доверить магазин и как платить?" data-proof="наши магазины Milovini, Elite Rose; кейс рекламы TF; рассрочка владельца">
+  <!-- блок 3/3: бесплатная диагностика и заявка – «что вы бесплатно посмотрите у моего магазина»; опора – что входит в диагностику, рассрочка владельца одной строкой; текст – план маркетолога (правка владельца 02.12.2026) дословно -->
+  <section class="w-block" id="zayavka" data-n="3" data-mob="vniz" data-name="Бесплатная диагностика и заявка" data-question="Что вы бесплатно посмотрите у моего магазина?" data-proof="что входит в диагностику; рассрочка владельца одной строкой">
     <div class="w-wrap w-stack">
-      <h2>Вы можете начать с 40 000 ₽ и платить остаток до 12 месяцев</h2>
-      <p>Рассрочка наша, без банков и справок. Оставьте контакт – закрепим цену акции и пришлём план запуска.</p>
+      <h2>Бесплатная диагностика сайта и рекламы цветочного магазина</h2>
+      <p>Посмотрим ваш сайт или соцсети и рекламу и покажем, где теряются заказы перед 14 февраля и 8 марта. Бесплатно и ни к чему не обязывает.</p>
       <div class="w-zayavka">
-        <div class="w-opory-wrap"><div class="w-lenta w-opory">
-          <article class="w-card">
-            <div class="w-media small" data-alt="Интернет-магазины цветов Milovini Flowers и Elite Rose на телефоне">Скрины двух магазинов на телефоне: Milovini Flowers и Elite Rose – каталог букетов; доказывает, что такие магазины уже работают</div>
-            <h3>Магазины цветов на коде</h3>
-            <p>Milovini Flowers (Самара) – PageSpeed 100; Elite Rose (Новосибирск).</p>
-          </article>
-          <article class="w-card">
-            <div class="w-media small" data-alt="Кабинет Яндекс Директа цветочного магазина, данные клиента скрыты">Скрин кабинета Директа цветочного магазина, данные клиента размыты – доказывает рост оборота из кейса</div>
-            <h3>Реклама для цветочных</h3>
-            <p>Оборот 580 000 → 1 180 000 ₽ в месяц, со слов клиента. <a href="https://tema-mail.github.io/tf-flowers/cases/flower-shop-million/">Кейс Target Factory</a></p>
-          </article>
-          <article class="w-card">
-            <h3>Рассрочка без банков</h3>
-            <p>40 000 ₽ на старте, остаток равными частями до 12 месяцев <span class="w-ask">[запросить: без процентов? договор?]</span>.</p>
-            <p class="w-primer">Пример: пакет 100 000 ₽ = 40 000 ₽ + 12 × 5 000 ₽.</p>
-          </article>
+        <div class="w-stack">
+          <ol class="w-diag">
+            <li><b>Сайт или соцсети</b> – что мешает человеку дойти до заказа: каталог, цены, корзина, оплата, контакты.</li>
+            <li><b>Реклама</b> – откуда сейчас приходят заказы, сколько стоит заказ и где уходит бюджет (если реклама идёт).</li>
+            <li><b>План к праздникам</b> – какой пакет акции закроет найденное и сколько выйдет с рассрочкой.</li>
+          </ol>
+          <p class="w-primer">Цена акции закрепится за вами: старт 40&nbsp;000&nbsp;₽, остаток частями до 12 месяцев без банков.</p>
         </div>
-        <p class="w-lenta-schet" aria-hidden="true"><span>1 / 3</span> · листайте вбок</p></div>
         <form class="w-form" onsubmit="event.preventDefault()">
-          <h3>Закрепить цену акции</h3>
+          <h3>Получить бесплатную диагностику</h3>
           <label class="w-field">Имя<input id="f-name" name="name" autocomplete="name"></label>
           <label class="w-field">Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
           <label class="w-field">Где удобно ответить
             <select id="f-kanal" name="kanal"><option>Telegram</option><option>Макс</option><option>Звонок</option></select></label>
+          <label class="w-field">Ссылка на ваш сайт или соцсети<input id="f-sayt" name="sayt" type="url" inputmode="url" placeholder="https://"></label>
+          <label class="w-field">Идёт ли реклама сейчас
+            <select id="f-reklama" name="reklama"><option>Яндекс Директ</option><option>ВК</option><option>Авито</option><option>Другая</option><option>Нет</option></select></label>
           <label class="w-field">Пакет
             <select id="f-paket" name="paket">
               <option value="0">Ещё не выбрал</option>
-              <option value="1">Интернет-магазин – 60 000 ₽</option>
-              <option value="2">Магазин + Яндекс Бизнес + SEO – 90 000 ₽</option>
-              <option value="3">Магазин + Яндекс Директ + SEO – 100 000 ₽</option>
-              <option value="4">Магазин с лояльностью + Директ + SEO – 150 000 ₽</option>
+              <option value="1">Интернет-магазин – 60&nbsp;000&nbsp;₽</option>
+              <option value="2">Магазин + Яндекс Бизнес + SEO – 90&nbsp;000&nbsp;₽</option>
+              <option value="3">Магазин + Яндекс Директ + SEO – 100&nbsp;000&nbsp;₽</option>
+              <option value="4">Магазин с лояльностью + Директ + SEO – 150&nbsp;000&nbsp;₽</option>
             </select></label>
-          <label class="w-field">Есть ли сайт сейчас
-            <select id="f-sayt" name="sayt"><option>Нет</option><option>На Тильде</option><option>Другой</option></select></label>
           <label class="w-check"><input type="checkbox" id="f-agree" data-agree> <span>Согласен на обработку <a href="#">персональных данных</a></span></label>
-          <button class="w-btn" id="f-send" type="submit" disabled>Закрепить цену акции</button>
-          <p class="w-hint">Напишем в выбранный мессенджер в течение <span class="w-ask">[запросить: срок ответа]</span>. Без звонков, если не просили.</p>
+          <button class="w-btn" id="f-send" type="submit" disabled>Получить бесплатную диагностику</button>
+          <p class="w-hint">Пришлём разбор в выбранный мессенджер в течение дня. Без звонков, если не просили.</p>
           <div class="w-success">
-            <p><b>Цена акции закреплена за вами.</b></p>
-            <p><span class="w-ask">[запросить: имя менеджера]</span> напишет в течение <span class="w-ask">[запросить: срок]</span>.</p>
+            <p><b>Заявка на диагностику принята.</b></p>
+            <p>Посмотрим ваш сайт и рекламу и напишем в течение дня.</p>
+            <p>Цена акции уже закреплена за вами.</p>
             <p>Срочно – Telegram <span class="w-ask">[запросить: ссылка на Telegram]</span>.</p>
-            <p>Подготовьте ссылку на ваш ВК или Instagram – по ним соберём каталог.</p>
           </div>
         </form>
       </div>
-      <p class="w-note">Тёмный фон #202020, опоры – светлые карточки со скруглениями, форма – светлая карточка с лаймовой кнопкой-пилюлей. На компьютере опоры слева столбиком, форма справа. На телефоне опоры – лентой вбок (3 карточки, следующая выглядывает), форма ниже, во всю ширину; внизу липкая панель «Написать в Telegram / Позвонить». В списке «Где удобно ответить» – только Telegram, Макс и звонок: правило владельца 06.11.2026 о каналах связи.</p>
+      <p class="w-note">Правка владельца 02.12.2026: блок закрывает на бесплатную диагностику, без преимуществ, без карточек доверия и картинок. Тёмный фон #202020; список «что посмотрим» – крупные номера Oswald лаймом #cefe46; строка про рассрочку – акцентом под списком; форма – светлая карточка с лаймовой кнопкой-пилюлей. На компьютере список слева, форма справа; на телефоне список, ниже форма во всю ширину, внизу липкая панель «Написать в Telegram / Позвонить». В списке «Где удобно ответить» – только Telegram, Макс и звонок: правило владельца 06.11.2026 о каналах связи.</p>
       <p class="w-note">Виджеты страницы: только мультикнопка мессенджеров (Telegram, Макс, телефон) на компьютере, на телефоне вместо неё – липкая панель. Почему так: трафик тёплый, из рассылки и рекламы, всплывающие окна мешают дочитать три экрана; попапов нет.</p>
     </div>
   </section>
