@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Сайт и реклама под ключ со скидкой 50% – старт от 40 000 ₽</title>
+<!-- kit.css вставляется целиком внутрь <style> (прототип – один файл, открывается без интернета) -->
+<style>/* Комплект чёрно-белого прототипа (маркетолог → site-prototype).
+   Прототип показывает смысл, текст, порядок и действие – не дизайн. Цвета только серые; дизайнер делает визуал после «да» владельца.
+   Блок: <section class="w-block" data-n="1" data-name="Первый экран" data-question="вопрос клиента" data-proof="опора"> */
+:root {
+  --ink: #141414; --muted: #5f5f5f; --line: #b9b9b9; --fill: #ececec; --fill2: #f6f6f6; --paper: #ffffff;
+  --note: #fff6c8; --note-line: #c9b44a; --ask: #7a1f1f;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --wrap: 1180px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--font); }
+img { max-width: 100%; }
+a { color: var(--ink); }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4.2vw, 46px); }
+h2 { font-size: clamp(22px, 3vw, 32px); }
+h3 { font-size: 18px; }
+p { margin: 0; }
+.w-wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.w-stack { display: grid; gap: 14px; }
+.w-muted { color: var(--muted); }
+
+/* Панель прототипа: переключатели «Логика» и «Комментарии» */
+.w-bar { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; font: 13px/1.3 var(--mono); }
+.w-bar .w-wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding-block: 8px; }
+.w-bar b { font-weight: 600; }
+.w-bar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* Блок и его подпись логики */
+.w-block { border-top: 1px dashed var(--line); padding-block: 40px; position: relative; }
+.w-logic { display: none; font: 12.5px/1.45 var(--mono); background: var(--fill2); border: 1px solid var(--line); padding: 8px 10px; margin-bottom: 18px; }
+body.show-logic .w-logic { display: block; }
+.w-logic b { font-weight: 700; }
+.w-note { display: none; background: var(--note); border: 1px dashed var(--note-line); padding: 8px 10px; font-size: 13.5px; margin-top: 12px; }
+body.show-notes .w-note { display: block; }
+.w-note::before { content: "Дизайнеру: "; font-weight: 700; }
+.w-seo { display: none; font: 13px/1.5 var(--mono); background: #eef3ff; border: 1px solid #8aa0d6; padding: 12px 14px; margin: 12px auto; max-width: var(--wrap); }
+body.show-seo .w-seo { display: block; }
+.w-seo table { border-collapse: collapse; width: 100%; }
+.w-seo td { border-top: 1px solid #c9d4ee; padding: 4px 6px; vertical-align: top; }
+.w-seo td:first-child { white-space: nowrap; font-weight: 700; width: 1%; }
+.w-seo .bad { color: var(--ask); font-weight: 700; }
+.w-seo ul { margin: 0; padding-left: 18px; }
+.w-ask { color: var(--ask); font-weight: 600; background: #f7e9e9; padding: 0 4px; }
+
+/* Место под фото/видео/схему: роль, а не «картинка» */
+.w-media { background: repeating-linear-gradient(45deg, var(--fill), var(--fill) 10px, var(--fill2) 10px, var(--fill2) 20px);
+  border: 1px solid var(--line); min-height: 220px; display: grid; place-items: center; text-align: center; padding: 16px;
+  color: var(--muted); font-size: 14px; }
+.w-media::before { content: "▣ "; }
+.w-media.small { min-height: 120px; }
+
+/* Кнопки */
+.w-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink);
+  background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+.w-btn.ghost { background: transparent; color: var(--ink); }
+.w-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.w-hint { font-size: 13px; color: var(--muted); }
+
+/* Шапка */
+.w-header .w-wrap { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding-block: 12px; }
+.w-logo { border: 2px solid var(--ink); padding: 6px 10px; font-weight: 700; }
+.w-descr { font-size: 13.5px; color: var(--muted); max-width: 34ch; }
+.w-contacts-top { display: grid; gap: 2px; font-size: 14px; text-align: right; }
+.w-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; border-top: 1px solid var(--line); padding-block: 8px; }
+
+/* Первый экран */
+.w-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.w-hero ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.w-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Сетки и карточки */
+.w-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px; }
+.w-card { border: 1px solid var(--line); padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.w-card .w-media { min-height: 140px; }
+.w-price { font-weight: 700; }
+
+/* Этапы */
+.w-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 14px; counter-reset: st; }
+.w-steps li { border: 1px solid var(--line); padding: 14px; counter-increment: st; display: grid; gap: 6px; }
+.w-steps li::before { content: counter(st); font-weight: 700; font-size: 22px; }
+
+/* Таблица */
+.w-table-wrap { overflow-x: auto; }
+.w-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.w-table th, .w-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.w-table th { background: var(--fill2); }
+
+/* FAQ */
+.w-faq details { border: 1px solid var(--line); padding: 12px 14px; }
+.w-faq details + details { border-top: 0; }
+.w-faq summary { font-weight: 600; cursor: pointer; }
+
+/* Форма */
+.w-form { border: 2px solid var(--ink); padding: 18px; display: grid; gap: 12px; max-width: 520px; }
+.w-field { display: grid; gap: 4px; font-size: 14px; }
+.w-field input, .w-field select { min-height: 44px; border: 1px solid var(--ink); padding: 0 10px; font: inherit; background: #fff; }
+/* длинный вариант в select не распирает форму на телефоне (18.11.2026: вылезало на 8 px при 390) */
+.w-form > *, .w-field { min-width: 0; }
+.w-field input, .w-field select { width: 100%; max-width: 100%; }
+.w-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+
+/* Полоса призыва */
+.w-cta { background: var(--fill); padding: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+/* Плашка призыва между блоками: section.w-block.w-cta-strip с одной строкой предложения и кнопкой или мини-формой (карточка prizyv-mezhdu-blokami) */
+.w-block.w-cta-strip { padding-block: 16px; }
+.w-cta-strip .w-cta { padding: 14px 18px; }
+.w-cta-strip .w-cta p { margin: 0; font-weight: 600; }
+
+/* Состояние формы после отправки (карточка stranica-spasibo-sleduyushchiy-shag): видно по переключателю «После отправки» */
+.w-success { display: none; border: 2px dashed var(--ink); padding: 14px; background: var(--fill); }
+.w-success p { margin: 0 0 6px; }
+body.show-success .w-success { display: block; }
+
+/* Подвал */
+.w-footer { background: var(--fill2); border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px; }
+
+/* Липкая панель действий на телефоне */
+.w-sticky { display: none; }
+header.w-block { padding-block: 0; border-top: 0; }
+header.w-block > .w-logic { margin: 8px auto; max-width: var(--wrap); }
+
+@media (max-width: 760px) {
+  .w-hide-m { display: none !important; }
+  /* Мобильная шапка: логотип, короткий дескриптор и «Меню»; звонок и мессенджеры – в липкой панели снизу */
+  .w-header .w-wrap { flex-wrap: nowrap; padding-block: 8px; gap: 10px; }
+  .w-header .w-contacts-top, .w-header .w-wrap > .w-btn, .w-nav { display: none !important; }
+  .w-header .w-descr { font-size: 12px; line-height: 1.3; }
+  .w-header > div.w-wrap:has(> .w-logo)::after { content: "☰ Меню"; margin-left: auto; border: 1px solid var(--ink); padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+  .w-hero .w-media, .w-block[data-n="1"] .w-media:first-of-type { min-height: 160px; }
+  .w-bar .w-wrap { padding-block: 4px; gap: 4px 10px; font-size: 11px; }
+  .w-hero { grid-template-columns: 1fr; }
+  .w-grid { grid-template-columns: repeat(var(--cols-m, 2), minmax(0, 1fr)); }
+  .w-steps { grid-template-columns: 1fr; }
+  .w-contacts-top { text-align: left; }
+  .w-block { padding-block: 28px; }
+  .w-sticky { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: #fff; border-top: 1px solid var(--line); }
+  body { padding-bottom: 72px; }
+}
+@media (max-width: 420px) { .w-grid.one-m { grid-template-columns: 1fr; } }
+</style>
+<!-- Виджеты страницы (окна, ярлычок, боковая панель мессенджеров, нижняя панель телефона) – модуль tema-mail/vidzhety.
+     Набор под страницу – по справочнику ~/.claude/skills/marketolog/references/vidzhety-spravochnik.md. Чтобы включить – раскомментировать
+     это и блок «Виджеты: подключение» в конце страницы, положить рядом vidzhety-<страница>.json. Образец – ~/Sites/sayty-agent/prototipy/gaz-mag/.
+<link rel="stylesheet" href="https://tema-mail.github.io/vidzhety/vidzhety.css">
+<style>
+:root { --w-accent: #141414; --w-accent-2: #5f5f5f; --w-radius: 6px; --w-wa: #3d3d3d; --w-tg: #3d3d3d; --w-max: #3d3d3d; }
+body.vz-has-sticky .w-sticky { display: none !important; }
+</style>
+-->
+<style>
+/* Доработки прототипа под страницу (серые, без бренда) */
+.w-header .w-descr { font-size: 13.5px; }
+#zayavka, #lineyki { scroll-margin-top: 56px; } /* служебная полоса прототипа не закрывает начало формы */
+.w-kicker { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.w-akciya { border: 2px dashed var(--ink); padding: 8px 12px; font-weight: 600; font-size: 15px; justify-self: start; }
+.w-lineyki { align-items: start; }
+.w-line .w-ot { font-size: 22px; font-weight: 700; }
+.w-line .w-ot s, .w-tarify s { font-weight: 400; color: var(--muted); font-size: 15px; margin-left: 6px; }
+.w-more > summary { list-style: none; width: 100%; }
+.w-more > summary::-webkit-details-marker { display: none; }
+.w-more .s-open { display: none; }
+.w-more[open] .s-open { display: inline; }
+.w-more[open] .s-closed { display: none; }
+.w-more-body { display: grid; gap: 12px; padding-top: 12px; }
+.w-tarify { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.w-tarify li { border: 1px solid var(--line); padding: 12px; display: grid; gap: 6px; background: var(--fill2); }
+.w-tarify .t-name { font-weight: 600; }
+.w-tarify .t-price b { font-size: 18px; }
+.w-tarify .t-cap { font-size: 14px; color: var(--muted); }
+.w-tarify .w-btn { width: 100%; text-align: center; }
+.w-etapy { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.w-etapy details { border: 1px solid var(--line); padding: 14px; }
+.w-etapy summary { font-weight: 700; list-style: none; }
+.w-etapy summary::-webkit-details-marker { display: none; }
+.w-etapy details p { margin-top: 6px; }
+.w-srok { font-size: 14px; }
+.w-fact { border: 1px solid var(--line); padding: 16px; display: grid; gap: 10px; align-content: start; }
+.w-final { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.w-rassrochka { border: 2px solid var(--ink); padding: 18px; display: grid; gap: 10px; background: var(--fill2); }
+.w-radio { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
+.w-radio label { display: inline-flex; gap: 6px; align-items: center; min-height: 32px; }
+fieldset.w-field { border: 0; padding: 0; margin: 0; }
+fieldset.w-field legend { padding: 0; margin-bottom: 4px; }
+.w-sticky .w-btn { white-space: normal; text-align: center; line-height: 1.2; padding: 0 10px; }
+.w-btn { white-space: normal; text-align: center; }
+@media (min-width: 761px) {
+  .w-etapy summary { pointer-events: none; }
+}
+@media (max-width: 760px) {
+  .w-header > div.w-wrap:has(> .w-logo)::after { content: none; }
+  .w-etapy { grid-template-columns: 1fr; gap: 0; }
+  .w-etapy details + details { border-top: 0; }
+  .w-etapy summary { cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+  .w-etapy summary::after { content: "+"; font-weight: 700; }
+  .w-etapy details[open] summary::after { content: "–"; }
+  .w-final { grid-template-columns: 1fr; }
+  .w-line .w-ot { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<!-- Прототип общего лендинга акции «Сайт + реклама» для рассылки. План и тексты – docs/marketing/2026-12-02-obshchiy.md (маркетолог, 02.12.2026).
+     Ровно 3 экрана после шапки: первый экран → три линейки с тарифами → под ключ, этапы, рассрочка, заявка. Тире только «–». -->
+<div class="w-bar"><div class="w-wrap">
+  <b>Прототип · Акция «Сайт + реклама» · общий лендинг для рассылки · версия 02.12.2026</b>
+  <label><input type="checkbox" id="t-logic"> Логика блоков</label>
+  <label><input type="checkbox" id="t-notes"> Комментарии дизайнеру</label>
+  <label><input type="checkbox" id="t-seo"> SEO страницы</label>
+  <label><input type="checkbox" id="t-success"> После отправки</label>
+  <span>Меток «запросить»: <b id="ask-count">0</b></span>
+</div></div>
+
+<!-- SEO-задания нет: трафик – рассылка, страница закрыта от индексации (noindex). title и description – из плана маркетолога. -->
+<script type="application/json" id="w-seo">{"title": "Сайт и реклама под ключ со скидкой 50% – старт от 40 000 ₽", "description": "Лендинг, SEO-сайт или интернет-магазин вместе с Яндекс Директом и Яндекс Бизнесом. Под ключ, с анализом аудитории. Рассрочка до 12 месяцев без банков.", "h1": "Зарабатывайте, пока конкуренты отдыхают: сайт с рекламой за полцены", "zapros": "сайт и реклама под ключ (трафик – рассылка, SEO-задания нет, noindex)", "schema": "не нужна: страница закрыта от индексации", "links": ["#lineyki – к трём линейкам с тарифами (кнопка первого экрана)", "#zayavka – к форме (кнопки «Выбрать этот тариф»)"]}</script>
+<div class="w-seo" id="w-seo-box"></div>
+
+<!-- блок 0 – шапка – «кто это?» – текст из плана, раздел «0. Шапка» -->
+<header class="w-header w-block" data-n="0" data-name="Шапка" data-question="Кто это?" data-proof="бренд [запросить]" data-mob="vniz">
+  <div class="w-wrap">
+    <span class="w-logo">Логотип <span class="w-ask">[запросить: бренд – Deford?]</span></span>
+    <span class="w-descr">Сайты, SEO и реклама под ключ</span>
+    <span class="w-contacts-top"><a href="tel:+70000000000">Телефон <span class="w-ask">[запросить: телефон]</span></a><a href="https://t.me/">Telegram <span class="w-ask">[запросить: адрес Telegram]</span></a></span>
+    <a class="w-btn ghost" href="https://t.me/">Написать в Telegram</a>
+  </div>
+</header>
+
+<main>
+  <!-- блок 1 – первый экран – «что предлагают и сколько стоит» – снимает страх «дорого сразу»: старт 40 000 ₽ и рассрочка – текст из плана, раздел «1. Первый экран» -->
+  <section class="w-block" data-n="1" data-name="Первый экран" data-mob="vniz" data-question="Что предлагают и сколько это стоит?" data-proof="цены акции владельца" data-next="Какой пакет подойдёт моему бизнесу?">
+    <div class="w-wrap">
+      <div class="w-hero">
+        <div class="w-stack">
+          <div class="w-kicker">Сайт и реклама под ключ</div>
+          <h1>Зарабатывайте, пока конкуренты отдыхают: сайт с рекламой за полцены</h1>
+          <p>Начните с 40&nbsp;000&nbsp;₽ – остаток платите частями до 12 месяцев, без банков и справок.</p>
+          <div class="w-akciya">Чёрная пятница + Новый год – одна акция до <span class="w-ask">[запросить: дата окончания]</span></div>
+          <ul>
+            <li><b>Лендинг с рекламой от 35&nbsp;000&nbsp;₽</b> вместо 70&nbsp;000&nbsp;₽</li>
+            <li><b>SEO-сайт и интернет-магазин от 60&nbsp;000&nbsp;₽</b> вместо 120&nbsp;000&nbsp;₽</li>
+            <li><b>Под ключ</b>: анализ аудитории, тексты, дизайн, запуск рекламы</li>
+          </ul>
+          <div class="w-actions"><a class="w-btn" href="#lineyki">Подобрать пакет под мой бизнес</a></div>
+          <p class="w-hint">Ответим в Telegram или Макс, цену акции закрепим за вами.</p>
+        </div>
+        <div class="w-media" data-alt="Сайт и реклама под ключ: лендинг, сайт услуг и интернет-магазин на экране телефона">Три экрана рядом – лендинг, сайт услуг, интернет-магазин на телефоне (наши работы). Доказывает: делаем все три вида сайтов, которые продаём ниже</div>
+      </div>
+      <p class="w-note">Три экрана – настоящие наши работы, не макеты-заглушки; на телефоне место под фото уходит под кнопку, чтобы H1, цена и кнопка были в первом окне. Плашку акции дизайнер может выделить, но без таймера: дата окончания – только от владельца.</p>
+    </div>
+  </section>
+
+  <!-- блок 2 – три линейки с тарифами – «какой пакет подойдёт» – выбор по ситуации («для кого»), 10 цен владельца – текст из плана, раздел «2. Три линейки с тарифами» -->
+  <section class="w-block" id="lineyki" data-n="2" data-name="Три линейки с тарифами" data-mob="akkordeon" data-question="Какой пакет подойдёт моему бизнесу?" data-proof="10 цен владельца, состав пакетов" data-next="Что входит в «под ключ» и как платить?">
+    <div class="w-wrap w-stack">
+      <h2>Цены на сайт с рекламой: лендинг, SEO-сайт, интернет-магазин</h2>
+      <p>Все цены – со скидкой 50% до <span class="w-ask">[запросить: дата]</span>. Нажмите «Подробнее», чтобы увидеть тарифы и что в них входит.</p>
+      <div class="w-grid w-lineyki" style="--cols:3;--cols-m:1">
+
+        <article class="w-card w-line">
+          <h3>Лендинг + реклама</h3>
+          <p>Для кого: одна услуга или товар, заявки нужны быстро.</p>
+          <p class="w-ot">от 35&nbsp;000&nbsp;₽<s>70&nbsp;000&nbsp;₽</s></p>
+          <details class="w-more">
+            <summary class="w-btn ghost"><span class="s-closed">Подробнее</span><span class="s-open">Свернуть</span></summary>
+            <div class="w-more-body">
+              <p>Что входит в лендинг: анализ аудитории и конкурентов, оффер и тексты, прототип на утверждение, дизайн, сборка на коде, формы с заявками в мессенджер, Яндекс Метрика с целями.</p>
+              <ul class="w-tarify">
+                <li><span class="t-name">Лендинг</span><span class="t-price"><s>70&nbsp;000&nbsp;₽</s> <b>35&nbsp;000&nbsp;₽</b></span><a class="w-btn" href="#zayavka" data-tarif="Лендинг – 35 000 ₽">Выбрать этот тариф</a></li>
+                <li><span class="t-name">Лендинг + Яндекс Бизнес</span><span class="t-price"><s>80&nbsp;000&nbsp;₽</s> <b>40&nbsp;000&nbsp;₽</b></span><span class="t-cap">Карточка на Яндекс Картах оформлена под заявки</span><a class="w-btn" href="#zayavka" data-tarif="Лендинг + Яндекс Бизнес – 40 000 ₽">Выбрать этот тариф</a></li>
+                <li><span class="t-name">Лендинг + Яндекс Директ</span><span class="t-price"><s>100&nbsp;000&nbsp;₽</s> <b>50&nbsp;000&nbsp;₽</b></span><span class="t-cap">Настройка рекламы на поиске и в РСЯ <span class="w-ask">[запросить: срок ведения; бюджет отдельно?]</span></span><a class="w-btn" href="#zayavka" data-tarif="Лендинг + Яндекс Директ – 50 000 ₽">Выбрать этот тариф</a></li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <article class="w-card w-line">
+          <h3>SEO-сайт + реклама</h3>
+          <p>Для кого: несколько услуг, нужны заявки из поиска надолго, а не только пока платите за рекламу.</p>
+          <p class="w-ot">от 60&nbsp;000&nbsp;₽<s>120&nbsp;000&nbsp;₽</s></p>
+          <details class="w-more">
+            <summary class="w-btn ghost"><span class="s-closed">Подробнее</span><span class="s-open">Свернуть</span></summary>
+            <div class="w-more-body">
+              <p>Что входит в SEO-сайт: всё из лендинга + страница на каждую услугу под спрос, понятные адреса и разметка для поиска, блог, ответы для поиска с нейросетями (Алиса, ИИ-ответы).</p>
+              <ul class="w-tarify">
+                <li><span class="t-name">SEO-сайт</span><span class="t-price"><s>120&nbsp;000&nbsp;₽</s> <b>60&nbsp;000&nbsp;₽</b></span><a class="w-btn" href="#zayavka" data-tarif="SEO-сайт – 60 000 ₽">Выбрать этот тариф</a></li>
+                <li><span class="t-name">SEO-сайт + Яндекс Бизнес + SEO-продвижение</span><span class="t-price"><s>180&nbsp;000&nbsp;₽</s> <b>90&nbsp;000&nbsp;₽</b></span><a class="w-btn" href="#zayavka" data-tarif="SEO-сайт + Яндекс Бизнес + SEO-продвижение – 90 000 ₽">Выбрать этот тариф</a></li>
+                <li><span class="t-name">SEO-сайт + Яндекс Директ + SEO-продвижение</span><span class="t-price"><s>200&nbsp;000&nbsp;₽</s> <b>100&nbsp;000&nbsp;₽</b></span><a class="w-btn" href="#zayavka" data-tarif="SEO-сайт + Яндекс Директ + SEO-продвижение – 100 000 ₽">Выбрать этот тариф</a></li>
+              </ul>
+              <p class="t-cap">SEO-продвижение <span class="w-ask">[запросить: сколько месяцев и что входит – страницы, статьи, ссылки, отчёт]</span></p>
+            </div>
+          </details>
+        </article>
+
+        <article class="w-card w-line">
+          <h3>Интернет-магазин + реклама</h3>
+          <p>Для кого: каталог товаров, корзина, заказы онлайн.</p>
+          <p class="w-ot">от 60&nbsp;000&nbsp;₽<s>120&nbsp;000&nbsp;₽</s></p>
+          <details class="w-more">
+            <summary class="w-btn ghost"><span class="s-closed">Подробнее</span><span class="s-open">Свернуть</span></summary>
+            <div class="w-more-body">
+              <p>Что входит в магазин: каталог с фильтрами, карточки товаров, корзина и оформление заказа, оплата онлайн <span class="w-ask">[запросить: эквайринг в пакете?]</span>, админка для товаров и заказов, SEO-структура каталога, Метрика.</p>
+              <ul class="w-tarify">
+                <li><span class="t-name">Интернет-магазин</span><span class="t-price"><s>120&nbsp;000&nbsp;₽</s> <b>60&nbsp;000&nbsp;₽</b></span><a class="w-btn" href="#zayavka" data-tarif="Интернет-магазин – 60 000 ₽">Выбрать этот тариф</a></li>
+                <li><span class="t-name">Магазин + Яндекс Бизнес + SEO-продвижение</span><span class="t-price"><s>180&nbsp;000&nbsp;₽</s> <b>90&nbsp;000&nbsp;₽</b></span><a class="w-btn" href="#zayavka" data-tarif="Магазин + Яндекс Бизнес + SEO-продвижение – 90 000 ₽">Выбрать этот тариф</a></li>
+                <li><span class="t-name">Магазин + Яндекс Директ + SEO-продвижение</span><span class="t-price"><s>200&nbsp;000&nbsp;₽</s> <b>100&nbsp;000&nbsp;₽</b></span><a class="w-btn" href="#zayavka" data-tarif="Магазин + Яндекс Директ + SEO-продвижение – 100 000 ₽">Выбрать этот тариф</a></li>
+                <li><span class="t-name">Магазин с системой лояльности + Яндекс Директ + SEO-продвижение</span><span class="t-price"><s>300&nbsp;000&nbsp;₽</s> <b>150&nbsp;000&nbsp;₽</b></span><span class="t-cap">Личный кабинет покупателя с баллами за заказы</span><a class="w-btn" href="#zayavka" data-tarif="Магазин с системой лояльности + Яндекс Директ + SEO-продвижение – 150 000 ₽">Выбрать этот тариф</a></li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+      </div>
+      <p class="w-note">Открытой по умолчанию сделать одну линейку нельзя – все закрыты, чтобы три «от» были видны на одном экране телефона. «Подробнее» раскрывает состав и тарифы на месте, внутри карточки (гармошка). «Выбрать этот тариф» прокручивает к форме и сам ставит этот тариф в поле «Что нужно» – человеку не надо выбирать второй раз. На компьютере карточки в ряд, раскрытая карточка растёт вниз, соседние не тянутся.</p>
+    </div>
+  </section>
+
+  <!-- блок 3 – под ключ: этапы, почему мы, рассрочка, заявка – «что входит в под ключ и как платить» – снимает «не потяну сразу» и «будут кидать между подрядчиками» – текст из плана, раздел «3» -->
+  <section class="w-block" data-n="3" data-name="Под ключ: этапы, почему мы, рассрочка, заявка" data-mob="vniz" data-question="Что входит в «под ключ» и как платить?" data-proof="этапы работ; наши сайты на коде (Milovini PageSpeed 100); рассрочка владельца">
+    <div class="w-wrap w-stack">
+      <h2>Как мы делаем сайт и рекламу под ключ</h2>
+      <p>Вы утверждаете каждый шаг, мы отвечаем за сайт и рекламу целиком – одна команда, без перекидывания между подрядчиками.</p>
+
+      <div class="w-etapy" data-mob="akkordeon">
+        <details open><summary>1. Анализ аудитории и конкурентов</summary><p>Кто покупает, что ищет в Яндексе, что предлагают конкуренты и чем вы сильнее.</p><p class="w-srok">Срок: <span class="w-ask">[запросить: срок этапа 1]</span></p></details>
+        <details><summary>2. Смыслы, тексты и прототип</summary><p>Структура и тексты страницы на утверждение до дизайна.</p><p class="w-srok">Срок: <span class="w-ask">[запросить: срок этапа 2]</span></p></details>
+        <details><summary>3. Дизайн и сборка на коде</summary><p>Быстрый сайт, понятные адреса для поиска, админка, заявки в мессенджер.</p><p class="w-srok">Срок: <span class="w-ask">[запросить: срок этапа 3]</span></p></details>
+        <details><summary>4. Запуск рекламы и SEO</summary><p>Яндекс Директ, карточка в Яндекс Бизнесе, страницы под спрос (по тарифу).</p><p class="w-srok">Срок: <span class="w-ask">[запросить: срок этапа 4]</span></p></details>
+        <details><summary>5. Отчёт по заявкам</summary><p>Сколько заявок дал каждый канал и что улучшаем дальше.</p><p class="w-srok">Срок: <span class="w-ask">[запросить: срок этапа 5]</span></p></details>
+      </div>
+
+      <div class="w-grid" style="--cols:2;--cols-m:1">
+        <div class="w-fact">
+          <p><b>Сайты на коде, а не на конструкторе:</b> магазин Milovini Flowers – PageSpeed 100 на телефоне.</p>
+          <div class="w-media small" data-alt="Замер PageSpeed магазина Milovini Flowers: 100 баллов на телефоне">Скрин замера PageSpeed: магазин Milovini Flowers, 100 на телефоне. Доказывает: сайт на коде быстрый, а не обещание</div>
+        </div>
+        <div class="w-fact">
+          <p><b>Сайт и реклама в одних руках:</b> реклама ведёт на страницу, которую мы же собрали под это объявление.</p>
+          <p><span class="w-ask">[запросить: стаж, число проектов – ставим только если число сильное]</span></p>
+        </div>
+      </div>
+
+      <div class="w-final">
+        <div class="w-rassrochka">
+          <p><b>Начните с 40&nbsp;000&nbsp;₽.</b> Лендинг и лендинг с Яндекс Бизнесом – этой суммой целиком. Пакеты дороже – 40&nbsp;000&nbsp;₽ первым платежом, остаток равными частями до 12 месяцев, без банков. Пример: 100&nbsp;000&nbsp;₽ = 40&nbsp;000&nbsp;₽ + 12 × 5&nbsp;000&nbsp;₽.</p>
+          <p><span class="w-ask">[запросить: без процентов? по договору?]</span></p>
+        </div>
+
+        <form class="w-form" id="zayavka" onsubmit="event.preventDefault()">
+          <label class="w-field">Имя<input id="f-name" name="name" autocomplete="name"></label>
+          <label class="w-field">Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
+          <fieldset class="w-field"><legend>Где удобно ответить</legend>
+            <div class="w-radio">
+              <label><input type="radio" name="kanal" value="Telegram"> Telegram</label>
+              <label><input type="radio" name="kanal" value="Макс"> Макс</label>
+              <label><input type="radio" name="kanal" value="Звонок"> Звонок</label>
+            </div>
+          </fieldset>
+          <label class="w-field">Что нужно
+            <select id="f-chto" name="chto">
+              <option value="Не знаю – подберите">Не знаю – подберите</option>
+              <optgroup label="Лендинг">
+                <option>Лендинг – 35 000 ₽</option>
+                <option>Лендинг + Яндекс Бизнес – 40 000 ₽</option>
+                <option>Лендинг + Яндекс Директ – 50 000 ₽</option>
+              </optgroup>
+              <optgroup label="SEO-сайт">
+                <option>SEO-сайт – 60 000 ₽</option>
+                <option>SEO-сайт + Яндекс Бизнес + SEO-продвижение – 90 000 ₽</option>
+                <option>SEO-сайт + Яндекс Директ + SEO-продвижение – 100 000 ₽</option>
+              </optgroup>
+              <optgroup label="Интернет-магазин">
+                <option>Интернет-магазин – 60 000 ₽</option>
+                <option>Магазин + Яндекс Бизнес + SEO-продвижение – 90 000 ₽</option>
+                <option>Магазин + Яндекс Директ + SEO-продвижение – 100 000 ₽</option>
+                <option>Магазин с системой лояльности + Яндекс Директ + SEO-продвижение – 150 000 ₽</option>
+              </optgroup>
+            </select>
+          </label>
+          <fieldset class="w-field"><legend>Есть ли сайт сейчас</legend>
+            <div class="w-radio">
+              <label><input type="radio" name="sayt" value="нет"> нет</label>
+              <label><input type="radio" name="sayt" value="есть"> есть</label>
+            </div>
+          </fieldset>
+          <label class="w-check"><input type="checkbox" id="f-agree" data-agree> <span>Согласен на обработку <a href="#politika">персональных данных</a></span></label>
+          <button class="w-btn" id="f-send" type="submit" disabled>Закрепить цену акции</button>
+          <p class="w-hint">Напишем в выбранный мессенджер в течение <span class="w-ask">[запросить: срок]</span>. Подберём тариф под ваш бизнес и бюджет.</p>
+          <div class="w-success">
+            <p><b>Цена акции закреплена за вами.</b></p>
+            <p>Напишем в течение <span class="w-ask">[запросить: срок]</span>.</p>
+            <p>Срочно – <a href="https://t.me/">Telegram</a> <span class="w-ask">[запросить: адрес Telegram]</span>.</p>
+            <p>Подготовьте ссылку на ваш сайт или соцсети – по ним сразу скажем, какой пакет нужен.</p>
+          </div>
+        </form>
+      </div>
+
+      <p class="w-note">Этапы: на компьютере 5 колонок в ряд, все раскрыты; на телефоне – гармошка, первый этап открыт, остальные свёрнуты (текст в HTML). Плашка рассрочки стоит рядом с формой: «как платить» – последний вопрос перед заявкой. «Где удобно ответить» – Telegram, Макс, звонок: каналы связи на наших страницах – телефон, заявка, Макс, Telegram (правило владельца 06.11.2026), четвёртый вариант из плана убран. Поле «Что нужно» – тарифы сгруппированы по трём линейкам, «Выбрать этот тариф» выше ставит тариф сам. На телефоне снизу липкая панель «Написать в Telegram / Позвонить».</p>
+      <p class="w-note">Виджеты страницы: мультикнопка мессенджеров (Telegram, Макс, телефон) сбоку на компьютере, на телефоне – липкая панель; всплывающих окон нет. Почему так: тёплый трафик из рассылки и одно действие – форма; окно по таймеру мешает дочитать тарифы.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="w-footer" id="politika"><div class="w-wrap w-stack">
+  <span>Бренд и реквизиты <span class="w-ask">[запросить: название, ИНН/ОГРН для подвала]</span> · <a href="#politika">Политика обработки персональных данных</a> · <a href="#politika">Согласие на обработку персональных данных</a></span>
+</div></footer>
+
+<div class="w-sticky"><a class="w-btn" href="https://t.me/">Написать в Telegram</a><a class="w-btn ghost" href="tel:+70000000000">Позвонить</a></div>
+
+<script>
+// Переключатели прототипа и подпись логики над каждым блоком (по умолчанию скрыто).
+document.querySelectorAll('.w-block').forEach(function (b) {
+  var d = b.dataset, el = document.createElement('div');
+  el.className = 'w-logic';
+  el.innerHTML = '<b>Блок ' + (d.n || '?') + ' · ' + (d.name || '') + '</b><br>Вопрос клиента: ' + (d.question || '–') + '<br>Опора: ' + (d.proof || '–') + (d.next ? '<br>Дальше спросит: ' + d.next : '');
+  if (b.tagName === 'HEADER') b.prepend(el); else (b.querySelector('.w-wrap') || b).prepend(el);
+});
+document.getElementById('t-logic').addEventListener('change', function (e) { document.body.classList.toggle('show-logic', e.target.checked); });
+document.getElementById('t-notes').addEventListener('change', function (e) { document.body.classList.toggle('show-notes', e.target.checked); });
+document.getElementById('t-seo').addEventListener('change', function (e) { document.body.classList.toggle('show-seo', e.target.checked); });
+document.getElementById('t-success').addEventListener('change', function (e) { document.body.classList.toggle('show-success', e.target.checked); });
+(function () {
+  var src = document.getElementById('w-seo'), box = document.getElementById('w-seo-box');
+  if (!src || !box) return;
+  var d = JSON.parse(src.textContent), esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  var len = function (t, max) { return ' <span class="' + (t.length > max ? 'bad' : '') + '">(' + t.length + ' / ' + max + ')</span>'; };
+  var heads = [].map.call(document.querySelectorAll('main h1, main h2, header h1'), function (h) { return '<li>' + h.tagName + ' – ' + esc(h.textContent.trim()) + '</li>'; }).join('');
+  var alts = [].map.call(document.querySelectorAll('.w-media[data-alt]'), function (m) { return '<li>' + esc(m.dataset.alt) + '</li>'; }).join('');
+  box.innerHTML = '<table><tr><td>title</td><td>' + esc(d.title) + len(d.title, 65) + '</td></tr><tr><td>description</td><td>' + esc(d.description) + len(d.description, 160) +
+    '</td></tr><tr><td>запрос</td><td>' + esc(d.zapros || '–') + '</td></tr><tr><td>заголовки</td><td><ul>' + heads + '</ul></td></tr><tr><td>alt</td><td><ul>' + (alts || '<li>–</li>') +
+    '</ul></td></tr><tr><td>разметка</td><td>' + esc(d.schema || '–') + '</td></tr><tr><td>ссылки</td><td><ul>' + (d.links || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></td></tr></table>';
+})();
+document.getElementById('ask-count').textContent = document.querySelectorAll('.w-ask').length;
+// Любая форма: галочка data-agree включает кнопку отправки своей формы.
+document.querySelectorAll('form').forEach(function (f) {
+  var a = f.querySelector('[data-agree]'), btn = f.querySelector('button[type="submit"], button:not([type])');
+  if (a && btn) a.addEventListener('change', function () { btn.disabled = !a.checked; });
+});
+// Этапы: на компьютере все раскрыты, на телефоне – гармошка, первый открыт.
+(function () {
+  var mq = matchMedia('(min-width: 761px)'), ds = document.querySelectorAll('.w-etapy details');
+  function st() { ds.forEach(function (d, i) { d.open = mq.matches || i === 0; }); }
+  st(); mq.addEventListener('change', st);
+})();
+// «Выбрать этот тариф»: ставит тариф в поле «Что нужно» формы и ведёт к форме.
+document.querySelectorAll('[data-tarif]').forEach(function (a) {
+  a.addEventListener('click', function () { var s = document.getElementById('f-chto'); if (s) s.value = a.dataset.tarif; });
+});
+</script>
+<!-- Виджеты: подключение (раскомментировать вместе с блоком в head, положить рядом vidzhety-obshchiy.json).
+<div data-vidzhety data-src="vidzhety-obshchiy.json"></div>
+<script src="https://tema-mail.github.io/vidzhety/vidzhety.js"></script>
+Набор этой страницы – только мультикнопка мессенджеров, без окон (план маркетолога 02.12.2026: «мультикнопка мессенджеров; без попапов»):
+{
+  "demo": true, "consent": false, "endpoint": "demo:", "tz": 7, "agreement": "[запросить: адрес страницы согласия]",
+  "widgets": [
+    { "id": "svyaz", "enabled": true, "type": "contacts", "group": "contact", "trigger": { "on": "load" },
+      "content": { "layout": "side", "phone": "[запросить]", "phoneText": "[запросить]", "max": "[запросить]", "tg": "[запросить]",
+        "buttons": [ { "text": "Закрепить цену акции", "href": "#zayavka", "kind": "main" }, { "text": "Позвонить", "href": "tel:[запросить]" } ] } }
+  ]
+}
+-->
+</body>
+</html>
