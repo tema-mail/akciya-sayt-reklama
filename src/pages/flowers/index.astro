@@ -1,0 +1,298 @@
+---
+// Лендинг «Цветы» – акция Чёрной пятницы и Нового года. Стиль – tf-flowers («Маркетинг для цветочных магазинов»):
+// серые и тёмные панели с большим скруглением, лайм #cefe46, Inter Tight + Inter, кнопка-пилюля с кружком-стрелкой.
+// Тексты – утверждённый прототип prototip/cvety.html (02.12.2026), без меток «запросить».
+import Base from '../../layouts/Base.astro';
+const img = `${import.meta.env.BASE_URL}img/`;
+const tg = 'https://t.me/korotaev_denis';
+const pakety = [
+  { id: 'magazin', name: 'Интернет-магазин', old: '120 000', price: '60 000', rest: '20 000', tag: false, dark: false,
+    text: 'Каталог букетов с фильтрами по поводу и цене, корзина и оформление заказа, оплата онлайн, админка для товаров и заказов, SEO-структура с понятными адресами, Яндекс Метрика с целями.' },
+  { id: 'magazin-biznes-seo', name: 'Магазин + Яндекс Бизнес + SEO-продвижение', old: '180 000', price: '90 000', rest: '50 000', tag: true, dark: false,
+    text: 'Всё из «Интернет-магазина» + оформление карточки на Яндекс Картах и в Яндекс Бизнесе + SEO-продвижение.' },
+  { id: 'magazin-direkt-seo', name: 'Магазин + Яндекс Директ + SEO-продвижение', old: '200 000', price: '100 000', rest: '60 000', tag: true, dark: true,
+    text: 'Всё из «Интернет-магазина» + настройка Яндекс Директа (поиск и РСЯ) под 14 февраля и 8 марта + SEO-продвижение.' },
+  { id: 'magazin-loyalnost', name: 'Магазин с системой лояльности + Яндекс Директ + SEO', old: '300 000', price: '150 000', rest: '110 000', tag: true, dark: false,
+    text: 'Всё из пакета 3 + личный кабинет покупателя с баллами за заказы – покупатель возвращается к вам, а не к агрегатору.' },
+];
+---
+<Base
+  title="Интернет-магазин цветов под ключ со скидкой 50% – старт 40 000 ₽"
+  description="Интернет-магазин для цветочного магазина с рекламой в Яндексе. Акция Чёрной пятницы и Нового года: −50%, старт от 40 000 ₽, рассрочка до 12 месяцев без банков."
+  fonts="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+  theme="#dbdbdb"
+>
+  <header class="top">
+    <a class="ico" href={tg} target="_blank" rel="noopener" aria-label="Написать в Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.3 18.3 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.3 12.9 1.7 11.5c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4 1.3Z"/></svg>
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#pakety"><i></i>Пакеты акции</a>
+      <a href="#zayavka">Бесплатная диагностика</a>
+    </nav>
+    <a class="top-cta" href="#zayavka"><i></i>Получить диагностику</a>
+  </header>
+
+  <main>
+    <!-- 1. Первый экран -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="akciya"><b>Чёрная пятница + Новый год</b> – одна акция до 31.12.2026</p>
+          <p class="kicker">Интернет-магазин цветов под ключ</p>
+          <h1>Зарабатывай, пока конкуренты отдыхают</h1>
+          <p class="sub">Запустим интернет-магазин и рекламу в праздничное затишье – к 14 февраля и 8 марта заказы пойдут вам, а не соседям.</p>
+          <ul class="bullets">
+            <li><b>Старт от 40&nbsp;000&nbsp;₽</b> – остаток рассрочкой до 12 месяцев без банков</li>
+            <li><b>−50% на пакеты «Сайт + реклама»</b> – магазин вместе с Яндекс Директом или Яндекс Бизнесом</li>
+            <li><b>Бесплатная диагностика</b> вашего сайта и рекламы перед стартом</li>
+          </ul>
+          <a class="btn" href="#pakety">Подобрать пакет для моего магазина<span class="arr" aria-hidden="true"></span></a>
+          <p class="hint">Ответим в Telegram или Макс. Цену акции закрепим за вами.</p>
+        </div>
+        <div class="hero-pic">
+          <img src={`${img}fl-hero-buket.webp`} width="1051" height="1400" alt="Букет цветов в руках – интернет-магазин цветов под ключ" fetchpriority="high" />
+          <div class="chip c1"><span class="dot dot-y"></span><div><small>Новый заказ</small><b>с сайта</b></div></div>
+          <div class="chip c2 chip-dark"><span class="dot dot-r"></span><div><small>Новая заявка</small><b>Яндекс Директ</b></div></div>
+          <div class="chip c3"><span class="dot dot-b"></span><div><small>Маршрут построен</small><b>Яндекс Карты</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Пакеты -->
+    <section class="panel light" id="pakety">
+      <div class="wrap">
+        <p class="pill">Пакеты акции</p>
+        <h2>Цены на интернет-магазин цветов с рекламой</h2>
+        <p class="lead">Все цены – со скидкой 50% до 31.12.2026. Выберите пакет – закрепим цену и начнём с 40&nbsp;000&nbsp;₽.</p>
+        <div class="cards">
+          {pakety.map((p, i) => (
+            <article class:list={['card', { dark: p.dark }]}>
+              <div class="card-top">
+                <span class="num">0{i + 1}</span>
+                {p.tag && <span class="tag">Сайт + реклама</span>}
+              </div>
+              <h3>{p.name}</h3>
+              <p class="price"><s>{p.old}&nbsp;₽</s><b>{p.price}&nbsp;₽</b></p>
+              <p class="desc">{p.text}</p>
+              <p class="rest">Старт 40&nbsp;000&nbsp;₽ + {p.rest}&nbsp;₽ частями</p>
+              <a class:list={['btn', 'btn-full', { 'btn-lime': p.dark }]} href="#zayavka" data-pick={p.id}>Выбрать этот пакет<span class="arr" aria-hidden="true"></span></a>
+            </article>
+          ))}
+        </div>
+        <p class="swipe">Листайте вбок · 4 пакета</p>
+      </div>
+    </section>
+
+    <!-- 3. Бесплатная диагностика и заявка -->
+    <section class="panel dark-panel" id="zayavka">
+      <div class="wrap diag">
+        <div class="diag-text">
+          <p class="pill pill-dark">Бесплатно</p>
+          <h2>Бесплатная диагностика сайта и рекламы цветочного магазина</h2>
+          <p class="lead">Посмотрим ваш сайт или соцсети и рекламу и покажем, где теряются заказы перед 14 февраля и 8 марта. Бесплатно и ни к чему не обязывает.</p>
+          <ol class="steps">
+            <li><span>01</span><div><b>Сайт или соцсети</b> – что мешает человеку дойти до заказа: каталог, цены, корзина, оплата, контакты.</div></li>
+            <li><span>02</span><div><b>Реклама</b> – откуда сейчас приходят заказы, сколько стоит заказ и где уходит бюджет (если реклама идёт).</div></li>
+            <li><span>03</span><div><b>План к праздникам</b> – какой пакет акции закроет найденное и сколько выйдет с рассрочкой.</div></li>
+          </ol>
+          <p class="rassrochka">Цена акции закрепится за вами: старт 40&nbsp;000&nbsp;₽, остаток частями до 12 месяцев без банков.</p>
+          <img class="diag-pic" src={`${img}fl-noutbuk-magazin.webp`} width="1145" height="1374" loading="lazy" alt="Ноутбук с интернет-магазином букетов на столе флориста" />
+        </div>
+
+        <div class="form-box">
+          <form data-zayavka data-endpoint="" novalidate>
+            <h3>Получить бесплатную диагностику</h3>
+            <label>Имя<input name="imya" autocomplete="given-name" required /></label>
+            <label>Телефон<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required /></label>
+            <label>Где удобно ответить
+              <select name="kanal"><option>Telegram</option><option>Макс</option><option>Звонок</option></select>
+            </label>
+            <label>Ссылка на ваш сайт или соцсети<input name="sayt" inputmode="url" placeholder="https://" /></label>
+            <label>Идёт ли реклама сейчас
+              <select name="reklama"><option>Яндекс Директ</option><option>ВК</option><option>Авито</option><option>Другая</option><option>Нет</option></select>
+            </label>
+            <label>Пакет
+              <select name="paket">
+                <option value="">Ещё не выбрал</option>
+                <option value="magazin">Интернет-магазин – 60 000 ₽</option>
+                <option value="magazin-biznes-seo">Магазин + Яндекс Бизнес + SEO – 90 000 ₽</option>
+                <option value="magazin-direkt-seo">Магазин + Яндекс Директ + SEO – 100 000 ₽</option>
+                <option value="magazin-loyalnost">Магазин с лояльностью + Директ + SEO – 150 000 ₽</option>
+              </select>
+            </label>
+            <label class="agree"><input type="checkbox" name="soglasie" /> <span>Согласен на обработку <a href="../privacy-policy/" target="_blank">персональных данных</a></span></label>
+            <button class="btn btn-lime btn-full" type="submit" disabled>Получить бесплатную диагностику<span class="arr" aria-hidden="true"></span></button>
+            <p class="form-hint">Пришлём разбор в выбранный мессенджер в течение дня. Без звонков, если не просили.</p>
+          </form>
+          <div class="success" data-success hidden>
+            <p class="ok-mark" aria-hidden="true">✓</p>
+            <h3>Заявка на диагностику принята</h3>
+            <p>Посмотрим ваш сайт и рекламу и напишем в течение дня. Цена акции уже закреплена за вами.</p>
+            <p>Срочно – <a href={tg} target="_blank" rel="noopener">Telegram</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a href="../privacy-policy/">Политика обработки персональных данных</a>
+      <span>Акция действует до 31.12.2026</span>
+    </div>
+  </footer>
+
+  <div class="sticky">
+    <a href={tg} target="_blank" rel="noopener">Написать в Telegram</a>
+    <a class="sticky-lime" href="#zayavka">Диагностика</a>
+  </div>
+</Base>
+
+<style is:global>
+  :root { --dark:#202020; --gray:#dbdbdb; --light:#f4f4f4; --lime:#cefe46; --muted:#6b6b6b; --r:clamp(36px,6.25vw,110px); }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--light); color:var(--dark); font:16px/1.5 Inter,Arial,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2,h3 { font-family:'Inter Tight',Inter,Arial,sans-serif; letter-spacing:-0.035em; margin:0; }
+  p { margin:0; }
+  img { max-width:100%; height:auto; display:block; }
+  a { color:inherit; }
+  .wrap { width:min(1240px,100% - 32px); margin:0 auto; }
+
+  /* Шапка */
+  .top { position:absolute; inset:0 0 auto; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px clamp(16px,3vw,44px); }
+  .ico { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--dark); }
+  .ico svg { width:20px; fill:#fff; }
+  .menu { display:flex; gap:4px; padding:5px; border-radius:100px; background:var(--dark); }
+  .menu a { display:flex; align-items:center; gap:8px; padding:9px 16px; border-radius:100px; color:#fff; font-size:14px; font-weight:500; text-decoration:none; }
+  .menu a:hover { background:#333; }
+  .menu i { width:7px; height:7px; border-radius:50%; background:#ff3b30; }
+  .top-cta { display:flex; align-items:center; gap:10px; padding:12px 22px 12px 14px; border-radius:100px; background:var(--lime); font-size:14px; font-weight:600; text-decoration:none; }
+  .top-cta i { width:24px; height:24px; border-radius:50%; background:var(--dark); box-shadow:inset 0 0 0 8px var(--dark), inset 0 0 0 12px var(--lime); }
+
+  /* Кнопки */
+  .btn { display:inline-flex; align-items:center; justify-content:space-between; gap:14px; min-height:56px; padding:6px 6px 6px 26px; border:0; border-radius:100px; background:var(--dark); color:#fff; font:600 15px/1.25 Inter,Arial,sans-serif; text-decoration:none; cursor:pointer; transition:transform .2s, opacity .2s; }
+  .btn:hover { transform:translateY(-2px); }
+  .arr { flex:0 0 44px; height:44px; border-radius:50%; background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M16 28L28 16M20 16H28V24' fill='none' stroke='%23202020' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/44px no-repeat; }
+  .btn-lime { background:var(--lime); color:var(--dark); }
+  .btn-lime .arr { background-color:var(--dark); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M16 28L28 16M20 16H28V24' fill='none' stroke='%23cefe46' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .btn-full { width:100%; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+
+  /* Первый экран */
+  .hero { position:relative; background:var(--gray); overflow:hidden; }
+  .hero-in { display:grid; grid-template-columns:1.05fr .95fr; align-items:end; gap:24px; min-height:min(900px,100svh); padding-top:110px; }
+  .hero-text { align-self:center; padding-bottom:60px; }
+  .akciya { display:inline-block; margin-bottom:22px; padding:9px 16px; border-radius:100px; background:var(--lime); font-size:14px; }
+  .kicker { margin-bottom:12px; color:var(--muted); font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  .hero h1 { font-size:clamp(40px,5.6vw,80px); line-height:.98; font-weight:600; }
+  .sub { max-width:540px; margin-top:20px; color:#3b3b3b; font-size:clamp(16px,1.3vw,19px); }
+  .bullets { display:grid; gap:10px; margin:26px 0 30px; padding:0; list-style:none; max-width:560px; }
+  .bullets li { position:relative; padding:12px 16px 12px 46px; border-radius:18px; background:#fff; font-size:15px; }
+  .bullets li::before { content:''; position:absolute; left:14px; top:50%; width:22px; height:22px; margin-top:-11px; border-radius:50%; background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-7' fill='none' stroke='%23202020' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat; }
+  .hint { margin-top:12px; color:var(--muted); font-size:13px; }
+  .hero-pic { position:relative; align-self:end; }
+  .hero-pic img { width:100%; max-width:600px; margin-left:auto; }
+  .chip { position:absolute; display:flex; align-items:center; gap:10px; padding:10px 16px 10px 10px; border-radius:16px; background:#fff; box-shadow:0 18px 40px -18px rgba(0,0,0,.35); font-size:13px; line-height:1.15; animation:float 6s ease-in-out infinite; }
+  .chip small { display:block; color:var(--muted); font-size:11px; }
+  .chip b { font-family:'Inter Tight',Inter,sans-serif; font-size:15px; }
+  .chip-dark { background:var(--dark); color:#fff; }
+  .chip-dark small { color:#aaa; }
+  .dot { width:30px; height:30px; border-radius:50%; flex:0 0 30px; }
+  .dot-y { background:var(--lime); } .dot-r { background:#ffcc00; } .dot-b { background:#2f80ff; }
+  .c1 { top:16%; left:0; } .c2 { top:34%; left:-6%; animation-delay:-2s; } .c3 { top:52%; left:4%; animation-delay:-4s; }
+  @keyframes float { 50% { transform:translateY(-8px); } }
+
+  /* Панели */
+  .panel { position:relative; margin-top:-60px; padding:clamp(90px,9vw,140px) 0 clamp(80px,8vw,120px); border-radius:var(--r) var(--r) 0 0; }
+  .light { background:var(--light); z-index:1; }
+  .dark-panel { background:var(--dark); color:#fff; z-index:2; border-radius:var(--r); margin-bottom:0; }
+  .pill { display:table; margin:0 auto 18px; padding:6px 14px; border-radius:100px; background:#fff; font-size:12px; font-weight:500; }
+  .pill-dark { margin:0 0 18px; background:var(--lime); color:var(--dark); }
+  .panel h2 { font-size:clamp(30px,3.6vw,52px); line-height:1.04; font-weight:600; text-align:center; max-width:820px; margin:0 auto; }
+  .lead { max-width:640px; margin:16px auto 0; color:var(--muted); text-align:center; font-size:16px; }
+
+  /* Карточки пакетов */
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:44px; }
+  .card { display:flex; flex-direction:column; gap:14px; padding:26px 22px 22px; border-radius:28px; background:#fff; }
+  .card.dark { background:var(--dark); color:#fff; }
+  .card-top { display:flex; align-items:center; justify-content:space-between; min-height:28px; }
+  .num { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--light); font-size:12px; font-weight:600; }
+  .card.dark .num { background:#333; }
+  .tag { padding:5px 12px; border-radius:100px; background:var(--lime); color:var(--dark); font-size:12px; font-weight:600; }
+  .card h3 { font-size:21px; line-height:1.12; font-weight:600; min-height:72px; }
+  .price { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; }
+  .price s { color:#9a9a9a; font-size:15px; }
+  .price b { font-family:'Inter Tight',Inter,sans-serif; font-size:clamp(30px,2.6vw,38px); letter-spacing:-0.03em; line-height:1; }
+  .card.dark .price b { color:var(--lime); }
+  .desc { flex:1; color:var(--muted); font-size:14px; }
+  .card.dark .desc { color:#b5b5b5; }
+  .rest { padding:10px 14px; border-radius:14px; background:var(--light); font-size:13px; font-weight:600; }
+  .card.dark .rest { background:#2f2f2f; }
+  .card .btn { margin-top:2px; font-size:14px; }
+  .swipe { display:none; }
+
+  /* Диагностика */
+  .diag { display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(24px,4vw,64px); align-items:start; }
+  .diag h2, .diag .lead { text-align:left; margin-left:0; }
+  .diag .lead { color:#b5b5b5; }
+  .steps { display:grid; gap:10px; margin:30px 0 0; padding:0; list-style:none; }
+  .steps li { display:flex; gap:16px; padding:18px 20px; border-radius:22px; background:#2b2b2b; color:#d6d6d6; font-size:15px; }
+  .steps b { color:#fff; }
+  .steps span { font-family:'Inter Tight',Inter,sans-serif; color:var(--lime); font-size:28px; font-weight:600; line-height:1; }
+  .rassrochka { margin-top:18px; color:var(--lime); font-weight:600; }
+  .diag-pic { margin-top:26px; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:28px; }
+  .form-box { position:sticky; top:24px; padding:clamp(22px,2.6vw,36px); border-radius:32px; background:#fff; color:var(--dark); }
+  .form-box h3 { font-size:28px; line-height:1.08; font-weight:600; margin-bottom:18px; }
+  form label { display:grid; gap:6px; margin-bottom:14px; font-size:13px; font-weight:500; color:#4a4a4a; }
+  form input:not([type=checkbox]), form select { width:100%; height:52px; padding:0 16px; border:1px solid #d9d9d9; border-radius:16px; background:var(--light); color:var(--dark); font:16px Inter,Arial,sans-serif; }
+  form input:focus, form select:focus { outline:2px solid var(--dark); outline-offset:1px; }
+  .agree { display:flex !important; align-items:flex-start; gap:10px; margin:6px 0 16px !important; }
+  .agree input { width:20px; height:20px; margin:0; accent-color:var(--dark); flex:0 0 20px; }
+  .form-hint { margin-top:12px; color:var(--muted); font-size:13px; }
+  .success { text-align:center; padding:30px 10px; }
+  .ok-mark { display:grid; place-items:center; width:64px; height:64px; margin:0 auto 16px; border-radius:50%; background:var(--lime); font-size:30px; font-weight:700; }
+  .success p { margin-top:10px; color:var(--muted); }
+
+  /* Подвал и липкая панель */
+  .foot { padding:28px 0 36px; color:var(--muted); font-size:13px; }
+  .foot-in { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .sticky { display:none; }
+
+  @media (max-width:1100px) {
+    .cards { grid-template-columns:repeat(2,1fr); }
+    .card h3 { min-height:0; }
+  }
+  @media (max-width:900px) {
+    .menu { display:none; }
+    .hero-in { grid-template-columns:1fr; min-height:0; padding-top:90px; gap:0; }
+    .hero-text { padding-bottom:10px; }
+    .hero-pic img { max-width:340px; margin:0 auto; }
+    .c1 { left:4%; } .c2 { left:auto; right:2%; top:40%; } .c3 { top:66%; left:2%; }
+    .diag { grid-template-columns:1fr; }
+    .form-box { position:static; }
+    .diag-pic { display:none; }
+  }
+  @media (max-width:640px) {
+    .top { padding:14px 16px; }
+    .top-cta { padding:10px 16px 10px 10px; font-size:13px; }
+    .akciya { font-size:13px; margin-bottom:16px; }
+    .bullets li { font-size:14px; }
+    .btn { width:100%; font-size:14px; padding-left:20px; }
+    .chip { padding:8px 12px 8px 8px; } .chip b { font-size:13px; } .dot { width:24px; height:24px; flex-basis:24px; }
+    .panel { margin-top:-40px; padding:76px 0 70px; }
+    .cards { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; margin:30px -16px 0; padding:0 16px 6px; scrollbar-width:none; }
+    .cards::-webkit-scrollbar { display:none; }
+    .card { flex:0 0 84%; scroll-snap-align:center; }
+    .swipe { display:block; margin-top:14px; text-align:center; color:var(--muted); font-size:13px; }
+    .steps li { padding:16px; font-size:14px; }
+    .form-box { border-radius:26px; }
+    .form-box h3 { font-size:24px; }
+    .foot { padding-bottom:96px; }
+    .sticky { position:fixed; left:12px; right:12px; bottom:12px; z-index:20; display:grid; transform:translateY(160%); transition:transform .3s; grid-template-columns:1fr 1fr; gap:8px; padding:6px; border-radius:100px; background:var(--dark); box-shadow:0 12px 30px -10px rgba(0,0,0,.5); }
+    .sticky.on { transform:none; }
+    .sticky a { display:grid; place-items:center; min-height:46px; border-radius:100px; color:#fff; font-size:14px; font-weight:600; text-decoration:none; }
+    .sticky .sticky-lime { background:var(--lime); color:var(--dark); }
+  }
+</style>
