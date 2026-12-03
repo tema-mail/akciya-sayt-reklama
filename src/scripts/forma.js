@@ -1,6 +1,6 @@
 // Поведение лендингов акции: выбор пакета кнопкой, галочка согласия, маска телефона,
 // скрытая UTM и источник заявки, экран «после отправки», этапы раскрыты на компьютере.
-// Куда уходит заявка – атрибут data-endpoint у формы. Пока пусто (тест): данные никуда не отправляются.
+// Куда уходит заявка – атрибут data-endpoint у формы. Пусто – заявка не уходит, человеку показываем «напишите в Telegram», а не «принято».
 
 const form = document.querySelector('form[data-zayavka]');
 
@@ -63,24 +63,24 @@ if (form) {
       return;
     }
     const url = form.dataset.endpoint;
+    let ok = false;
     if (url) {
       submit.disabled = true;
-      let ok = false;
       try { const res = await fetch(url, { method: 'POST', body: new FormData(form) }); ok = res.ok; }
       catch { ok = false; }
-      if (!ok) {
-        // Заявка не ушла – не показываем «принято», даём резервный канал
-        submit.disabled = false;
-        let err = form.querySelector('.form-err');
-        if (!err) { err = document.createElement('p'); err.className = 'form-err'; err.style.cssText = 'margin-top:12px;color:#d93025;font-size:14px'; form.appendChild(err); }
-        const tg = document.querySelector('[data-success] a[href*="t.me"]');
-        err.innerHTML = 'Заявка не отправилась. Напишите нам в ' + (tg ? `<a href="${tg.href}" target="_blank" rel="noopener">Telegram</a>` : 'Telegram') + ' – ответим в течение дня.';
-        return;
-      }
+    }
+    if (!ok) {
+      // Заявка не ушла (или адреса приёма нет) – не показываем «принято», даём резервный канал
+      submit.disabled = false;
+      let err = form.querySelector('.form-err');
+      if (!err) { err = document.createElement('p'); err.className = 'form-err'; err.style.cssText = 'margin-top:12px;color:#d93025;font-size:14px'; form.appendChild(err); }
+      const tg = document.querySelector('[data-success] a[href*="t.me"]');
+      err.innerHTML = 'Заявка не отправилась. Напишите нам в ' + (tg ? `<a href="${tg.href}" target="_blank" rel="noopener">Telegram</a>` : 'Telegram') + ' – ответим в течение дня.';
+      return;
     }
     form.hidden = true;
-    const ok = document.querySelector('[data-success]');
-    if (ok) { ok.hidden = false; ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    const done = document.querySelector('[data-success]');
+    if (done) { done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
 }
 
