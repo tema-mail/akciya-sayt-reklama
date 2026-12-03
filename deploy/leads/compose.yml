@@ -1,0 +1,35 @@
+# Приёмник заявок лендингов акции (deford.ru/promo/) -> бот @leads_deford_bot. Код – копия /opt/cvety/leads.py.
+# На сервере: /opt/akciya/ (compose.yml, leads.py, .env 600 с TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_IDS). Ставит deploy/leads/install.sh.
+# Наружу портов нет: общий Caddy ходит по сети caddy, маршрут deford.ru/api/lead -> akciya-leads:8080 /lead.
+name: akciya
+services:
+  akciya-leads:
+    image: python:3.12-alpine
+    container_name: akciya-leads
+    restart: unless-stopped
+    user: "1000:1000"
+    command: ["python3", "-I", "/app/leads.py"]
+    env_file: .env
+    environment:
+      PYTHONUNBUFFERED: "1"
+      ORIGINS: https://deford.ru https://tema-mail.github.io
+      # Telegram с московского сервера закрыт – через туннель ev-telegram-tunnel (ssh -L 172.18.0.1:8443 через claude-vps, Нидерланды)
+      TG_API: https://api.telegram.org:8443
+    extra_hosts:
+      - "api.telegram.org:172.18.0.1"
+    volumes:
+      - ./leads.py:/app/leads.py:ro
+      - ./leads-data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+    networks: [proxy]
+networks:
+  proxy:
+    name: caddy
+    external: true

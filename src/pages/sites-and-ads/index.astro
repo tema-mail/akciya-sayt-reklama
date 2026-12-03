@@ -71,7 +71,7 @@ const etapy = [
           <li><b>Под ключ</b>: анализ аудитории, тексты, дизайн, запуск рекламы</li>
         </ul>
         <a class="btn" href="#tarify">Подобрать пакет под мой бизнес<span class="arr" aria-hidden="true"></span></a>
-        <p class="hint">Ответим в Telegram или Макс, цену акции закрепим за вами.</p>
+        <p class="hint">Ответим в течение дня, цену акции закрепим за вами.</p>
       </div>
       <div class="hero-pic">
         <img src={`${img}df-hero.webp`} width="1400" height="1050" alt="Сайт и реклама работают вместе" fetchpriority="high" />
@@ -147,19 +147,14 @@ const etapy = [
         <div class="form-wrap" id="zayavka">
           <div class="form-head">
             <h3>Закрепить цену акции</h3>
-            <p>Напишем в выбранный мессенджер в течение дня. Подберём тариф под ваш бизнес и бюджет.</p>
+            <p>Свяжемся в течение дня. Подберём тариф под ваш бизнес и бюджет.</p>
           </div>
           <div class="form-box">
-            <form data-zayavka data-endpoint="" novalidate>
+            <form data-zayavka data-endpoint="https://deford.ru/api/lead" novalidate>
               <div class="row2">
                 <label>Имя<input name="imya" autocomplete="given-name" required /></label>
                 <label>Телефон<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required /></label>
               </div>
-              <fieldset><legend>Где удобно ответить</legend>
-                <label class="chip"><input type="radio" name="kanal" value="Telegram" checked /><span>Telegram</span></label>
-                <label class="chip"><input type="radio" name="kanal" value="Макс" /><span>Макс</span></label>
-                <label class="chip"><input type="radio" name="kanal" value="Звонок" /><span>Звонок</span></label>
-              </fieldset>
               <label>Что нужно
                 <select name="paket">
                   <option value="">Не знаю – подберите</option>

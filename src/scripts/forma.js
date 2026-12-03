@@ -1,6 +1,7 @@
 // Поведение лендингов акции: выбор пакета кнопкой, галочка согласия, маска телефона,
 // скрытая UTM и источник заявки, экран «после отправки», этапы раскрыты на компьютере.
-// Куда уходит заявка – атрибут data-endpoint у формы. Пусто – заявка не уходит, человеку показываем «напишите в Telegram», а не «принято».
+// Куда уходит заявка – атрибут data-endpoint у формы (https://deford.ru/api/lead – приёмник akciya-leads на FirstVDS → бот).
+// Сбой или пустой адрес – не «принято», а «напишите в Telegram».
 
 const form = document.querySelector('form[data-zayavka]');
 
@@ -53,6 +54,22 @@ if (form) {
   put('stranitsa', location.pathname);
   put('referrer', document.referrer);
 
+  // Заявка для приёмника (deford.ru/api/lead → бот @leads_deford_bot): поля по-русски, как их увидят в Telegram
+  const NAZV = { imya: 'Имя', telefon: 'Телефон', sayt: 'Сайт', reklama: 'Реклама сейчас', paket: 'Пакет',
+    stranitsa: 'Страница', referrer: 'Откуда пришёл' };
+  const zayavka = () => {
+    const fields = {};
+    for (const el of form.elements) {
+      if (!el.name || el.name === 'soglasie' || el.disabled) continue;
+      if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) continue;
+      let v = el.tagName === 'SELECT' ? (el.selectedOptions[0]?.textContent || '') : el.value;
+      v = (v || '').trim();
+      if (v) fields[NAZV[el.name] || el.name] = v;
+    }
+    const nazv = location.pathname.includes('flowers') ? 'Акция – цветы' : 'Акция – сайт + реклама';
+    return { form: nazv, fields };
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
@@ -66,8 +83,10 @@ if (form) {
     let ok = false;
     if (url) {
       submit.disabled = true;
-      try { const res = await fetch(url, { method: 'POST', body: new FormData(form) }); ok = res.ok; }
-      catch { ok = false; }
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(zayavka()) });
+        ok = res.ok;
+      } catch { ok = false; }
     }
     if (!ok) {
       // Заявка не ушла (или адреса приёма нет) – не показываем «принято», даём резервный канал
